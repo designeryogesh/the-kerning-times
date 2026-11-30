@@ -1,233 +1,82 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Kerning Times · Edition No. 41</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Instrument+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap"><style>
-:root{
-  --paper:#000901; --sheet:#000901; --ink:#F5F1EC; --ink-2:#DCD6CE; --rule:#1F3A2C; --border:#1F3A2C;
-  --orange:#3CB043; --orange-ink:#F5F1EC; --on-orange:#F5F1EC; --chip:#1F3A2C;
-  --f-display:"Big Shoulders Display","Arial Narrow","Roboto Condensed",Impact,sans-serif;
-  --f-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-html,body{background:var(--paper)!important;color:var(--ink)}
-body{margin:0;font:16px/1.6 var(--f-body);padding:24px 16px 48px}
-.page{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
-a{color:var(--ink);text-underline-offset:3px}
-h1,h2,h3{color:var(--orange);font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.02}
-p{margin:0}
-.kicker{font:600 12px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
-.meta{font:12px/1.4 var(--f-mono);color:var(--ink-2);letter-spacing:.04em}
-.mast{display:flex;flex-direction:column;gap:12px;border-bottom:6px solid var(--border);padding-bottom:14px}
-.mast-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.mast h1{font-size:clamp(56px,13vw,148px);font-weight:900;text-transform:uppercase;line-height:.86;color:#3CB043}
-.mast h1 .dot{color:var(--orange)}
-.mast-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;border-top:1px solid var(--border);padding-top:10px}
-.mast-bot span{font:600 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
-.ticker{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--border)}
-.ticker div{padding:14px 16px;display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--border)}
-.ticker div:first-child{border-left:0;padding-left:0}
-.ticker b{font:800 34px/1 var(--f-display);font-variant-numeric:tabular-nums}
-.ticker small{font-size:13px;color:var(--ink-2);line-height:1.35}
-.front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:40px}
-.lead{display:flex;flex-direction:column;gap:16px;min-width:0}
-.lead h2{font-size:clamp(38px,5.2vw,64px);font-weight:800;text-transform:uppercase}
-.standfirst{font-size:19px;line-height:1.5;color:var(--ink-2);max-width:62ch}
-.cols{columns:2 260px;column-gap:32px}
-.cols p{margin-bottom:14px;break-inside:avoid-column}
-.why{background:var(--sheet);border:1px solid var(--border);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
-.why b{font:600 12px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
-.briefs{display:flex;flex-direction:column;border-left:1px solid var(--border);padding-left:28px;min-width:0}
-.briefs>h3,.desk>h3,.idw>h3,.cal>h3{font-size:30px;text-transform:uppercase;padding-bottom:8px;border-bottom:3px solid var(--border)}
-.brief{padding-block:16px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
-.brief h4,.story h4{margin:0;font:700 17px/1.3 var(--f-body);color:var(--ink)}
-.brief p{font-size:15px;color:var(--ink-2)}
-.potd{background:var(--paper);color:var(--ink);border:5px solid var(--border);padding:clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px}
-.potd h2{color:var(--orange);font-size:clamp(44px,7vw,92px);font-weight:900;text-transform:uppercase;line-height:.88}
-.potd-left{display:flex;flex-direction:column;gap:16px;min-width:0}
-.potd-left p{font-size:16px;max-width:46ch}
-.tests{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.tests label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}
-.tests input{accent-color:#3CB043;width:18px;height:18px;margin-top:2px;flex:none}
-.score{font:600 13px var(--f-mono);letter-spacing:.06em}
-.potd-right{background:var(--paper);color:var(--ink);border:2px solid var(--border);display:flex;flex-direction:column;min-width:0}
-.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--border)}
-.tabs button{flex:1 1 auto;background:none;border:0;color:var(--ink);opacity:.6;font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:14px 12px;cursor:pointer;border-bottom:3px solid transparent}
-.tabs button[aria-selected="true"]{opacity:1;border-bottom-color:#3CB043}
-.panel{padding:20px;display:flex;flex-direction:column;gap:14px}
-.panel[hidden]{display:none}
-.panel h5{display:none;margin:0;font:600 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase}
-.panel pre{margin:0;white-space:pre-wrap;word-break:break-word;font:14px/1.65 var(--f-mono);color:var(--ink)}
-.panel .tip{font-size:14px;color:var(--ink);border-top:1px dashed var(--border);padding-top:12px}
-.copy{align-self:flex-start;background:#3CB043;color:#0C0E0D;border:0;font:700 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:12px 16px;cursor:pointer}
-.desks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.desk{display:flex;flex-direction:column;min-width:0}
-.story{padding-block:18px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px}
-.story h4{font:800 24px/1.08 var(--f-display);text-transform:uppercase}
-.story p{font-size:15px;color:var(--ink-2)}
-.term{background:var(--sheet);border:1px solid var(--border);padding:18px;margin-top:18px;display:flex;flex-direction:column;gap:8px}
-.term h4{margin:0;font:800 28px/1 var(--f-display);text-transform:uppercase}
-.term .demo{display:flex;gap:6px;margin-block:4px}
-.term .demo i{flex:1;height:26px;background:var(--chip)}
-.term .demo i.hit{background:#3CB043}
-.term p{font-size:15px;color:var(--ink-2)}
-.idw{display:flex;flex-direction:column}
-.idw-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.idw-col{display:flex;flex-direction:column;min-width:0}
-.idw-col>h5{margin:14px 0 0;font:600 12px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--border)}
-table{width:100%;border-collapse:collapse}
-td{padding:14px 12px 14px 0;border-bottom:1px solid var(--border);vertical-align:top;font-size:15px;color:var(--ink-2)}
-td.d{font:800 22px/1.1 var(--f-display);white-space:nowrap;width:150px;text-transform:uppercase;color:var(--ink)}
-.sources{border-top:6px solid var(--border);padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
-.sources ol{margin:0;padding-left:20px;columns:2 280px;column-gap:28px;font-size:13px;color:var(--ink-2)}
-.sources li{margin-bottom:6px;break-inside:avoid}
-.sources p{font-size:14px;color:var(--ink-2)}
-figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
-figure img{display:block;width:100%;height:auto;border:1px solid var(--border)}
-figcaption{font:12px/1.45 var(--f-mono);color:var(--ink);border-bottom:1px solid var(--border);padding-bottom:6px}
-.credit{font-style:italic}
-.story figure img{aspect-ratio:16/9;object-fit:cover}
-.lead figure{max-width:760px}
-@media (max-width:900px){
-  .front,.potd,.desks,.idw-cols{grid-template-columns:1fr}
-  .briefs{border-left:0;padding-left:0}
-  .ticker{grid-template-columns:repeat(2,1fr)}
-  .sources{grid-template-columns:1fr}
-}
-@page{size:A3;margin:0}
-@media print{
-  html,body{background:var(--paper)}
-  body{padding:12mm;-webkit-box-decoration-break:clone;box-decoration-break:clone;font-size:14px}
-  .page{max-width:none;gap:24px}
-  .mast h1{font-size:134px}
-  .tabs,.copy{display:none!important}
-  .panel[hidden]{display:flex!important}
-  .panel{padding:10px 12px;gap:8px}
-  .panel h5{display:block}
-  .panel pre{font-size:10.5px;line-height:1.45}
-  .panel .tip{font-size:12px}
-  .potd{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px;padding:18px}
-  .potd h2{font-size:56px}
-  .potd-right{display:grid;grid-template-columns:1fr 1fr}
-  .front{break-after:page}
-  .lead h2{font-size:46px}
-  .standfirst{font-size:15.5px}
-  .cols p,.brief p,.story p,.term p{font-size:12.5px!important;line-height:1.45!important}
-  .lead figure img{max-height:200px;object-fit:cover;object-position:top}
-  .desk>figure img,.story figure img{max-height:110px;object-fit:cover}
-  .story{padding-block:9px}
-  .story h4{font-size:21px}
-  .desk>h3,.briefs>h3,.idw>h3,.cal>h3{font-size:26px}
-  .idw figure{display:none!important}
-  .idw .story{padding-block:6px}
-  .idw .story p{font-size:12px;line-height:1.4}
-  .idw .story h4{font-size:18px}
-  .idw-cols{gap:28px}
-  .cal{break-after:page}
-  .cal tbody{display:block;columns:3;column-gap:24px}
-  .cal table{display:block}
-  .cal tr{display:grid;grid-template-columns:96px 1fr;column-gap:10px;break-inside:avoid;border-bottom:1px solid var(--border);padding-block:4px}
-  .cal td{border:0;padding:0;font-size:12px}
-  .cal td.d{font-size:16px;white-space:normal}
-  .sources{padding-top:10px}
-  .sources ol{columns:3;font-size:11px}
-  .sources li{margin-bottom:3px}
-  a{color:#F5F1EC;text-decoration:none}
-}
-</style>
-<body><div class="page">
-<header class="mast">
-  <div class="mast-top"><span class="meta">Edition No. 41 · India</span><span class="meta">For working designers, aspiring designers &amp; design students</span></div>
-  <h1>The Kerning Times<span class="dot">.</span></h1>
-  <div class="mast-bot"><span>Sunday, 29 November 2026</span><span>UI/UX · Graphic Design · Generative AI</span><span>Edited by Designer Yogesh</span></div>
-</header>
-<section class="ticker" aria-label="Numbers of the day"><div><b>322bn</b><small>transactions a year on Visa&#x27;s network, which the new identity has to work across (It&#x27;s Nice That, 24 Nov)</small></div><div><b>6B</b><small>parameters in the core of inclusionAI&#x27;s Ming-Image 0.2 Design, an MIT-licensed design model</small></div><div><b>3B</b><small>parameters active per token in NVIDIA&#x27;s 30B Nemotron-Labs-Image model (24 Nov)</small></div><div><b>100–900</b><small>weight range of Allo, a free open-source variable typeface for screens (Design Compass, 26 Nov)</small></div></section>
-<section class="front"><article class="lead">
-  <span class="kicker">Lead story · Graphic Design · 24 Nov</span>
-  <h2>Visa gets a standalone V and a new typeface</h2>
-  <p class="standfirst">Base Design has refreshed Visa's global identity with a new V symbol, a graphic system built from the bands of the original logo, and a bespoke typeface called Visa Sans.</p>
-  <div class="cols">
-    <p>The new V stands alone. The graphic system takes its cues from the horizontal bands in the original Visa logo. Visa Sans was developed with Displaay Type Foundry.</p>
-    <p>The wordmark and the famous blue and yellow stay. New colours have been added to the palette. The aim was to make people notice Visa more and build affection among younger people, without losing trust.</p>
-    <p>Min Lew, managing partner and executive creative director at Base Design, put the challenge plainly: "The challenge for a brand like Visa isn't recognition, it's relevance."</p>
-    <p>The refresh also gives Visa more flexibility across its consumer, B2B and premium services. The brand began as BankAmericard in 1958 and became Visa in 1976.</p>
-  </div>
-  <div class="why"><b>What this means for you</b><p>A simple brand can change its shapes and keep its colours. Before you present a refresh, check the new mark at phone size, on a card and as an app icon. A new look has to show up everywhere a brand does, not just on the presentation slide.</p></div>
-  <p class="meta">Sources: It's Nice That, "To V or not to V?" (24 Nov 2026). Image: none used this edition.</p>
-</article><aside class="briefs"><h3>AI Desk</h3><div class="brief"><span class="kicker">inclusionAI · 25 Nov</span><h4>Ming-Image 0.2 Design sharpens layouts</h4><p>A refresh of the 6B design model for UI screens, e-commerce heroes and web layouts. It claims gains in composition, lighting and text. The MIT licence and a ComfyUI repack make it easy to test. The first-place ranking is the vendor's own claim.</p></div><div class="brief"><span class="kicker">SenseTime · 24 Nov</span><h4>SenseNova U1.6 checks its own text</h4><p>One 8B model writes text and draws images. It makes an image, reads it back and fixes text mistakes in a second pass. Dense text and small human details still need checking.</p></div><div class="brief"><span class="kicker">NVIDIA · 24 Nov</span><h4>Nemotron-Labs-Image writes pixels as code</h4><p>A 30B autoregressive model that uses 3B active parameters per token. It scores well on GenEval and long-text tests but trails on the newer GenEval2. No ComfyUI support yet.</p></div></aside></section>
-<section class="potd" id="potd">
-  <div class="potd-left">
-    <span class="kicker">Prompt of the Day · Social creative · Festival-season sale</span>
-    <h2>The Sankranti Kite Shop Board</h2>
-    <p>Design a 3:1 shop fascia for a kite shop called PATANG &amp; CO. Four kites, one string each, three colours. Your brief should read clearly from across a market street.</p>
-    <ul class="tests">
-      <li><label><input type="checkbox"> Hindi reads पतंग घर, spelled exactly</label></li>
-      <li><label><input type="checkbox"> Exactly four kites, one string each</label></li>
-      <li><label><input type="checkbox"> Three colours only: indigo, saffron, cream</label></li>
-      <li><label><input type="checkbox"> 3:1 proportion, nothing cropped</label></li>
-      <li><label><input type="checkbox"> No people, hands, deities or real logos</label></li>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Kerning Times Archive</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Instrument+Sans:wght@400;600&family=JetBrains+Mono:wght@600&display=swap">
+<style>
+:root{--paper:#F5F1EC;--rule:#E0DBD4;--orange:#3CB043;--ink:#000000;--muted:#4A4642;--f-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;--f-body:"Instrument Sans","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:32px;padding-bottom:64px}
+.page{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+.mast{border-bottom:6px solid var(--rule);padding-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.mast h1{margin:0;font:900 clamp(52px,12vw,128px)/.86 var(--f-display);text-transform:uppercase;color:var(--orange);text-wrap:balance}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;border-top:1px solid var(--rule);padding-top:10px;font:600 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+h2{margin:0;font:800 30px/1 var(--f-display);text-transform:uppercase;color:var(--orange);padding-bottom:8px;border-bottom:3px solid var(--rule)}
+.latest{border:2px solid var(--rule);padding:20px;display:flex;flex-direction:column;gap:10px}
+.kicker{font:600 12px/1.2 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.latest h3{margin:0;font:800 clamp(30px,5vw,44px)/1.02 var(--f-display);text-transform:uppercase;color:var(--orange);text-wrap:balance}
+.latest p{margin:0;max-width:62ch;color:var(--muted)}
+.btn{align-self:flex-start;background:var(--ink);color:var(--paper);text-decoration:none;font:600 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:13px 16px}
+.btn:focus-visible,.list a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:6px 18px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.date{font:800 22px/1.1 var(--f-display);text-transform:uppercase;font-variant-numeric:tabular-nums}
+.what{min-width:0}
+.what b{display:block;font-weight:600}
+.what span{color:var(--muted);font-size:14px}
+.list a{font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.note{font-size:14px;color:var(--muted);max-width:70ch;margin:0}
+@media (max-width:600px){.list li{grid-template-columns:1fr}}
+</style></head><body>
+<div class="page">
+  <header class="mast">
+    <h1>The Kerning Times.</h1>
+    <div class="meta"><span>Archive · Every edition</span><span>UI/UX · Graphic Design · Generative AI</span><span>Edited by Designer Yogesh</span></div>
+  </header>
+
+  <section class="latest" aria-labelledby="latest-h">
+    <span class="kicker">Latest · Edition 42 · Monday, 30 November 2026</span>
+    <h3 id="latest-h">Victorious Festival sells the weekend, not the headliners</h3>
+    <p>Also inside: Kandinsky SR 2.0, H3-Tiny and PixelHead in the AI Desk; Pattern Coffee and Denver Design District; WhatsApp travel eSIM and sound stickers; The Winter Table Tent as Prompt of the Day.</p>
+    <a class="btn" href="editions/2026-11-30-edition-42.html">Read Edition 42</a>
+  </section>
+
+  <section aria-labelledby="all-h" style="display:flex;flex-direction:column;gap:4px">
+    <h2 id="all-h">All editions</h2>
+    <ul class="list">
+      <li><span class="date">30 Nov 2026</span><span class="what"><b>Edition 42 · Victorious Festival sells the weekend, not the headliners</b><span>Kandinsky SR 2.0, Pattern Coffee, WhatsApp travel eSIM and sound stickers</span></span><a href="editions/2026-11-30-edition-42.html">Read</a></li>
+      <li><span class="date">29 Nov 2026</span><span class="what"><b>Edition 41 · Visa gets a standalone V and a new typeface</b><span>Ming-Image 0.2 Design, SenseNova U1.6, Allo free typeface, Capella brand film</span></span><a href="editions/2026-11-29-edition-41.html">Read</a></li>
+      <li><span class="date">24 Nov 2026</span><span class="what"><b>Edition 36 · Maker&#x27;s Mark dips its new identity in red wax</b><span>Happy Guru Nanak Jayanti, Pets at Home sub-brands, Envato AI survey, Seva Kitchen poster</span></span><a href="editions/2026-11-24-edition-36.html">Read</a></li>
+      <li><span class="date">23 Nov 2026</span><span class="what"><b>Edition 35 · Claude&#x27;s phone app moves its tabs to the bottom</b><span>Perplexity Monitor API, GPT-6.2 prompt templates, Dabur Honey TVC, Goafest 2027 chair</span></span><a href="editions/2026-11-23-edition-35.html">Read</a></li>
+      <li><span class="date">22 Nov 2026</span><span class="what"><b>Edition 34 · North Korea stretches its flag</b><span>Gemini on Mac, Instagram content protection, Creative Minds of Tomorrow at IFFI Goa</span></span><a href="editions/2026-11-22-edition-34.html">Read</a></li>
+      <li><span class="date">21 Nov 2026</span><span class="what"><b>Edition 33 · Canva lets you switch AI off across the app</b><span>Ideogram 4.6, Google Pics on Nano Banana 2.1, Etsy AI terms, India–Japan 2027 logo</span></span><a href="editions/2026-11-21-edition-33.html">Read</a></li>
+      <li><span class="date">20 Nov 2026</span><span class="what"><b>Edition 32 · Makers Mark turns its red wax into a brand system</b><span>Figma three-model canvas, Envato creative survey, Luminous and Godawari</span></span><a href="editions/2026-11-20-edition-32.html">Read</a></li>
+      <li><span class="date">19 Nov 2026</span><span class="what"><b>Edition 31 · NYT&#x27;s 175 is built from its own masthead</b><span>Gemini 4 Neon, Unslop, Crystal Ski, DNEG and Cheil India</span></span><a href="editions/2026-11-19-edition-31.html">Read</a></li>
+      <li><span class="date">18 Nov 2026</span><span class="what"><b>Edition 30 · Redmi puts bad phone habits on trial</b><span>GPT-6.2 Astra and Sol, Gemini email and text, Nike&#x27;s 3D-printed air bags</span></span><a href="editions/2026-11-18-edition-30.html">Read</a></li>
+      <li><span class="date">17 Nov 2026</span><span class="what"><b>Edition 29 · A weight-loss app finds its voice in a block character</b><span>Ester&#x27;s brand character, Godawari master logo, Samyaak Jain becomes COO</span></span><a href="editions/2026-11-17-edition-29.html">Read</a></li>
+      <li><span class="date">16 Nov 2026</span><span class="what"><b>Edition 28 · A museum that signposts like an app</b><span>Claude Fable paints, Apple&#x27;s screenless glasses, Khelo India Youth Games logo</span></span><a href="editions/2026-11-16-edition-28.html">Read</a></li>
+      <li><span class="date">15 Nov 2026</span><span class="what"><b>Edition 27 · A logo is a tool, not a monument</b><span>Colorplan identity, WhatsApp text stickers, Odisha at IITF</span></span><a href="editions/2026-11-15-edition-27.html">Read</a></li>
+      <li><span class="date">14 Nov 2026</span><span class="what"><b>Edition 26 · Designing for kids means knowing what to leave out</b><span>Pen typeface, WhatsApp Zaps, FSSAI&#x27;s new milk logo</span></span><a href="editions/2026-11-14-edition-26.html">Read</a></li>
+      <li><span class="date">13 Nov 2026</span><span class="what"><b>Edition 25 · Before you add AI, ask these four questions</b><span>Takara Tomy rebrand, Figma 3D transforms, Portfolio Night All-Stars from India</span></span><a href="editions/2026-11-13-edition-25.html">Read</a></li>
+      <li><span class="date">12 Nov 2026</span><span class="what"><b>Edition 24 · Adobe&#x27;s next tools let you drag, not type</b><span>Caixa rebrand, YouTube title font, Campa Cola&#x27;s festive prep film</span></span><a href="editions/2026-11-12-edition-24.html">Read</a></li>
+      <li><span class="date">11 Nov 2026</span><span class="what"><b>Edition 23 · Adobe opens Photoshop to any AI agent</b><span>ArtStation AI rules, Zap Energy identity, KIFF logo by Sandip Ray</span></span><a href="editions/2026-11-11-edition-23.html">Read</a></li>
+      <li><span class="date">10 Nov 2026</span><span class="what"><b>Edition 22 · Disney hires Adobe to build its private AI studio</b><span>Seedream 5.5, Heaven typeface, Spinny&#x27;s dance-floor film</span></span><a href="editions/2026-11-10-edition-22.html">Read</a></li>
+      <li><span class="date">09 Nov 2026</span><span class="what"><b>Edition 21 · When "Agree" gets tapped for you</b><span>Pangram Image 1.0, WhatsApp Contacts tab, desi maximal packaging</span></span><a href="editions/2026-11-09-edition-21.html">Read</a></li>
+      <li><span class="date">08 Nov 2026</span><span class="what"><b>Edition 20 · The film title card is back as a design moment</b><span>Volleyball World Cup logo, iPhone Duo apps, AJIO&#x27;s Ghar Wapsi Deals</span></span><a href="editions/2026-11-08-edition-20.html">Read</a></li>
+      <li><span class="date">07 Nov 2026</span><span class="what"><b>Edition 19 · Tesla winds down the Cybertruck</b><span>Figma Weave, Paper Mono, Swiggy becomes Sweety</span></span><a href="editions/2026-11-07-edition-19.html">Read</a></li>
+      <li><span class="date">06 Nov 2026</span><span class="what"><b>Edition 18 · Instagram&#x27;s Edits app moves to the Mac</b><span>Gemini Omni 1.2 Flash, Gillette&#x27;s hidden blade, JSA&#x27;s infinity mark</span></span><a href="editions/2026-11-06-edition-18.html">Read</a></li>
+      <li><span class="date">05 Nov 2026</span><span class="what"><b>Edition 17 · Canva cuts deep as Figma grows 43%</b><span>ChatGPT GIFs, Swiss Post Sans, Mia by Tanishq&#x27;s calendar billboard</span></span><a href="editions/2026-11-05-edition-17.html">Read</a></li>
+      <li><span class="date">04 Nov 2026</span><span class="what"><b>Edition 16 · Apple splits Health into today and the long run</b><span>KISS&#x27;s Cupid rebrand, Newcastle&#x27;s refined crest, Safari vertical tabs</span></span><a href="editions/2026-11-04-edition-16.html">Read</a></li>
+      <li><span class="date">03 Nov 2026</span><span class="what"><b>Edition 15 · Free Affinity lands on iPad, built for touch</b><span>Dreambeans in India, HOW+HOW rebrand, Google&#x27;s gradient icons</span></span><a href="editions/2026-11-03-edition-15.html">Read</a></li>
+      <li><span class="date">02 Nov 2026</span><span class="what"><b>Edition 14 · Adobe is teaching AI to edit like a Photoshop pro</b><span>WhatsApp text actions, Werf&#x27;s shipyard tilt, Bristol Dockyards in pink</span></span><a href="editions/2026-11-02-edition-14.html">Read</a></li>
+      <li><span class="date">01 Nov 2026</span><span class="what"><b>Edition 13 · Figma is training its own AI to make your small edits</b><span>Sundance&#x27;s frame logo, CVS packaging system, WhatsApp cover photos</span></span><a href="editions/2026-11-01-edition-13.html">Read</a></li>
+      <li><span class="date">31 Oct 2026</span><span class="what"><b>Edition 12 · One switch to tell AI: don&#x27;t train on my work</b><span>Canva Brush, Atipus&#x27;s speeding-train label, Apple Music on Android</span></span><a href="editions/2026-10-31-edition-12.html">Read</a></li>
+      <li><span class="date">30 Oct 2026</span><span class="what"><b>Edition 11 · Best Global Brands 2026: a strong name is no longer enough</b><span>Runway Ads, A2-Type&#x27;s Louisiana fonts, Gemini&#x27;s new Android bar</span></span><a href="editions/2026-10-30-edition-11.html">Read</a></li>
+      <li><span class="date">29 Oct 2026</span><span class="what"><b>Edition 10 · Canva builds its own AI image model</b><span>Krea 3, Temper&#x27;s flip-book cider labels, the touchscreen Mac</span></span><a href="editions/2026-10-29-edition-10.html">Read</a></li>
+      <li><span class="date">28 Oct 2026</span><span class="what"><b>Edition 09 · AI makes UX work faster, but designers are not happier</b><span>Just Eat&#x27;s AI photos, AI firms hiring human designers, iOS 27.2</span></span><a href="editions/2026-10-28-edition-09.html">Read</a></li>
+      <li><span class="date">22 Oct 2026</span><span class="what"><b>Edition 03 · Apple Music&#x27;s logo shaped by real sound</b><span>Kling 4.0, To Be Formed&#x27;s chaotic brand, CSS random()</span></span><a href="editions/2026-10-22-edition-03.html">Read</a></li>
+      <li><span class="date">21 Oct 2026</span><span class="what"><b>Edition 02 · Paper signs show where wayfinding fails</b><span>Midjourney copyright test, Fulham&#x27;s new typeface, NN/g on synthetic users</span></span><a href="editions/2026-10-21-edition-02.html">Read</a></li>
+      <li><span class="date">20 Oct 2026</span><span class="what"><b>Edition 01 · Figma&#x27;s first Config India</b><span>Dussehra edition · numbering restarts</span></span><a href="editions/2026-10-20-edition-01.html">Read</a></li>
+      <li><span class="date">19 Oct 2026</span><span class="what"><b>Edition 03 (old numbering) · Apple Music drops its red</b><span>Pictoplasma&#x27;s two-dot rebrand, ICICI Life, Figma code layers</span></span><a href="editions/2026-10-19-edition-03.html">Read</a></li>
     </ul>
-    <span class="score">Score: tick each test you pass (out of 5)</span>
-  </div>
-  <div class="potd-right">
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" data-tab="0">Any tool</button>
-      <button role="tab" aria-selected="false" data-tab="1">Midjourney V8</button>
-      <button role="tab" aria-selected="false" data-tab="2">Nano Banana</button>
-      <button role="tab" aria-selected="false" data-tab="3">ChatGPT / GPT Image</button>
-    </div>
-    <div class="panel" data-panel="0"><h5>Any tool</h5>
-      <pre>Design a 3:1 shop fascia sign for a kite shop called PATANG &amp; CO., with the Hindi name पतंग घर under it. Four paper kites in a row across the top, each with one string. Three colours only: deep indigo, saffron and cream. Flat sign-painted lettering, readable from across a street. No people, no hands, no deities, no brand logos.</pre>
-      <p class="tip">Why it works: it names the exact count, colours and text, which is where image tools usually drift.</p>
-      <button class="copy" type="button">Copy</button></div>
-    <div class="panel" data-panel="1" hidden><h5>Midjourney V8</h5>
-      <pre>storefront fascia sign, kite shop "PATANG &amp; CO", Hindi subtitle पतंग घर, four paper kites one string each, three colours indigo saffron cream, flat sign-painted lettering, no people --ar 3:1 --s 150 --v 8</pre>
-      <p class="tip">Why it works: the aspect ratio is set by a parameter, so the 3:1 shape holds.</p>
-      <button class="copy" type="button">Copy</button></div>
-    <div class="panel" data-panel="2" hidden><h5>Nano Banana</h5>
-      <pre>Step 1: Generate the fascia sign as described in the Any-tool version.
-Step 2: Edit: "Change the kite colours so they are saffron only. Keep the lettering, layout and string count exactly the same. Check that the Hindi still reads पतंग घर."</pre>
-      <p class="tip">Why it works: one controlled edit shows whether the tool keeps what you asked for.</p>
-      <button class="copy" type="button">Copy</button></div>
-    <div class="panel" data-panel="3" hidden><h5>ChatGPT / GPT Image</h5>
-      <pre>Layout, numbered:
-1. Full-width fascia sign, 3:1.
-2. Top band: four kites, each with one string.
-3. Centre: PATANG &amp; CO. in bold condensed capitals.
-4. Below it: पतंग घर in smaller type.
-5. Bottom edge: a thin cream line.
-Colours: indigo, saffron, cream. No people, no deities, no logos.</pre>
-      <p class="tip">Why it works: a numbered layout makes each element checkable, one by one.</p>
-      <button class="copy" type="button">Copy</button></div>
-  </div>
-</section>
-<section class="idw"><h3>Indian Design Watch</h3>
-  <div class="idw-cols">
-    <div class="idw-col"><h5>Design in India</h5>
-      <p class="meta">No verified Indian identity or packaging story could be read in full this run.</p>
-    </div>
-    <div class="idw-col"><h5>New campaigns</h5>
-      <div class="story"><span class="kicker">Capella · PivotRoots · Nov 2026</span><h4>"#SincereIndulgence"</h4><p>Milky Mist's Capella launches its first brand film, "#SincereIndulgence", with PivotRoots on the creative. Only the headline and standfirst could be read, so the film is not described in detail (Adgully).</p></div>
-      <p class="meta">A second campaign could not be verified this run.</p>
-    </div>
-    <div class="idw-col"><h5>Agency news &amp; awards</h5>
-      <div class="story"><span class="kicker">Juice · One Asia · 25 Nov</span><h4>Juice wins Best of Discipline in Design</h4><p>Juice took the Design Best of Discipline at the 2026 One Asia Creative Awards (MxMIndia, 25 Nov). The campaign and client are not named here; only the headline could be read.</p></div>
-      <p class="meta">No agency update was verified this run.</p>
-    </div>
-  </div>
-</section>
-<section class="cal"><h3>Mark Your Calendar</h3><table><tbody><tr><td class="d">30 Nov</td><td>NID DAT 2027 applications close (check the official NID site)</td></tr><tr><td class="d">6 Dec</td><td>Adobe Creative Cloud Black Friday offer ends (Creative Bloq, 13 Nov)</td></tr><tr><td class="d">11–22 Dec</td><td>Khelo India Youth Games 2026, Telangana (PIB, 15 Nov)</td></tr><tr><td class="d">16–23 Dec</td><td>32nd Kolkata International Film Festival</td></tr><tr><td class="d">14 Jan 2027</td><td>Cannes Lions 2027 entries open (Adgully, 6 Nov)</td></tr><tr><td class="d">8–28 Feb 2027</td><td>Swift Student Challenge 2027, Apple (MacRumors, 10 Nov)</td></tr><tr><td class="d">10–11 Mar 2027</td><td>Motion North 2027, Manchester (Creative Boom, 9 Nov)</td></tr></tbody></table></section>
-<section class="desks"><div class="desk"><h3>Graphic Design</h3><div class="story"><span class="kicker">Base Design · Creative Boom</span><h4>A brand world that breathes for Kanal</h4><p>Creative Boom reports that Base Design has built a living brand world for Kanal, Brussels' new cultural centre. Only the headline could be read, so the details are limited. The full article has more.</p></div><p class="meta">Only one verified graphic story this run; the Visa refresh is the lead.</p></div><div class="desk"><h3>UI / UX</h3><div class="story"><span class="kicker">Design Compass · 26 Nov</span><h4>Allo: a free variable font for screens</h4><p>Designer Josh Puckett has released Allo, a free open-source typeface for screens and interfaces. It is built on Inter, with spacing and kerning redrawn. Weight runs from 100 to 900 and roundness from 0 to 100.</p></div><p class="meta">Only one verified UI/UX story this run.</p></div><div class="desk"><h3>Student Corner</h3><p class="meta">No verified student news could be read in full this run.</p><div class="term"><h4>Goal gradient effect</h4><p>People speed up as they get closer to a goal. A progress bar that moves faster near the end keeps users going. Use it on forms, checkout and course steps, and check that the speed-up does not hide an error.</p><div class="demo"><i></i><i></i><i></i><i></i><i class="hit"></i></div></div></div></section>
-<section class="sources"><div><h3>Sources</h3><p>Lighter edition: each story here was read in full or from its headline. Where the text could not be read, the page says so.</p></div>
-<ol>
-<li>It's Nice That, "To V or not to V?", 24 Nov 2026</li>
-<li>Kombitz, "AI Image &amp; Video Model News Roundup", 28 Nov 2026</li>
-<li>Design Compass, "Allo, a free UI font", 26 Nov 2026</li>
-<li>Creative Boom, Base Design and Kanal (headline only)</li>
-<li>Adgully, Capella "#SincereIndulgence" (headline only)</li>
-<li>MxMIndia, Juice at One Asia, 25 Nov 2026 (headline only)</li>
-</ol></section>
-<p class="meta">Footer: no images are used in this edition. Sources are listed above.</p>
+  </section>
+
+  <p class="note">A new edition is added here every morning. Editions before 19 October 2026 were not archived.</p>
 </div>
-<script>
-document.querySelectorAll('.tabs [role=tab]').forEach(function(b){b.addEventListener('click',function(){var i=b.dataset.tab;document.querySelectorAll('.tabs [role=tab]').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});document.querySelectorAll('.panel').forEach(function(pn){pn.hidden=(pn.dataset.panel!==i)});});});
-document.querySelectorAll('.copy').forEach(function(c){c.addEventListener('click',function(){try{navigator.clipboard.writeText(c.parentElement.querySelector('pre').innerText)}catch(e){}});});
-</script>
 </body></html>
